@@ -110,8 +110,8 @@ function Boot() {
   return (
     <div className="boot-screen" role="status" aria-live="polite">
       <span className="logo big" aria-hidden="true" />
-      <h1 className="glitch" data-text="Rabids Tools">
-        Rabids Tools
+      <h1 className="glitch" data-text="R.A.B.I.D.S Tools">
+        R.A.B.I.D.S Tools
       </h1>
       <p className="boot">
         <span className="caret">{t("booting")}</span>
@@ -197,8 +197,8 @@ function Shell() {
       <aside className="sidebar">
         <div className="brand">
           <span className="logo" aria-hidden="true" />
-          <span className="glitch" data-text="Rabids Tools">
-            Rabids Tools
+          <span className="glitch" data-text="R.A.B.I.D.S Tools">
+            R.A.B.I.D.S Tools
           </span>
           <button
             type="button"

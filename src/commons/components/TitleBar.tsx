@@ -44,7 +44,7 @@ export function TitleBar() {
     <header className="titlebar" data-tauri-drag-region>
       <span className="titlebar-name" data-tauri-drag-region>
         <span className="logo" aria-hidden="true" />
-        Rabids Tools
+        R.A.B.I.D.S Tools
       </span>
       <button type="button" className="titlebar-btn" aria-label={t("minimize")} title={t("minimize")} onClick={() => void win.minimize()}>
         <Minus />

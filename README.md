@@ -1,6 +1,6 @@
-# Rabids Tools
+# R.A.B.I.D.S Tools
 
-![Rabids Tools logo](src-tauri/icons/128x128.png)
+![R.A.B.I.D.S Tools logo](src-tauri/icons/128x128.png)
 
 Local tools for Windows. No account and no server of its own.
 
@@ -25,11 +25,11 @@ The generator, notes, and the board work right after installing. Downloads and t
 
 1. Open the [Releases page](https://github.com/gbaldessari/rabids-tools/releases) and download the latest installer: the `.exe` (NSIS) or the `.msi`. Both install the same app.
 2. Run it. The installer is not signed, so Windows SmartScreen can show "Windows protected your PC". Choose **More info**, then **Run anyway**.
-3. Open Rabids Tools from the Start menu.
+3. Open R.A.B.I.D.S Tools from the Start menu.
 
-The `.exe` installs for the current user in `%LOCALAPPDATA%\Rabids Tools`. The `.msi` installs for all users in `Program Files\Rabids Tools`.
+The `.exe` installs for the current user in `%LOCALAPPDATA%\R.A.B.I.D.S Tools`. The `.msi` installs for all users in `Program Files\R.A.B.I.D.S Tools`.
 
-If this computer already has R.A.B.I.D.S, the installer removes that copy and keeps the notes, boards, and settings in `%LOCALAPPDATA%\com.rabids.desktop`. If startup with Windows was on, it stays on and opens Rabids Tools.
+If this computer already has R.A.B.I.D.S or Rabids Tools, the installer removes that copy and keeps the notes, boards, and settings in `%LOCALAPPDATA%\com.rabids.desktop`. If startup with Windows was on, it stays on and opens R.A.B.I.D.S Tools.
 
 Windows 10 or 11, 64-bit. The window uses WebView2, which Windows 11 already includes. On Windows 10 the installer downloads it if it is missing.
 
@@ -125,7 +125,7 @@ Right-clicking a text field opens the app menu with **Cut**, **Copy**, **Paste**
 | Notes, boards, theme, language, and the trail setting | App storage of WebView2, in `%LOCALAPPDATA%\com.rabids.desktop`. |
 | Board images | A separate store in the same folder. The board only keeps the image id. |
 | Downloads | The folder you choose. |
-| Startup with Windows | The `Rabids Tools` value in `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. |
+| Startup with Windows | The `R.A.B.I.D.S Tools` value in `HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run`. |
 
 Downloads use the network: yt-dlp talks to the site of the link. The first transcription downloads the model from Hugging Face. Everything else stays on this computer. Transcription, notes, the board, and generated passwords are not sent anywhere.
 
@@ -133,7 +133,7 @@ Uninstalling from Windows Settings > Apps removes the program. The notes and boa
 
 ## Requirements for downloads and transcription
 
-These programs have to be reachable from a new terminal. After each install, close and open the terminal, and restart Rabids Tools, so `PATH` picks them up.
+These programs have to be reachable from a new terminal. After each install, close and open the terminal, and restart R.A.B.I.D.S Tools, so `PATH` picks them up.
 
 ### ffmpeg
 

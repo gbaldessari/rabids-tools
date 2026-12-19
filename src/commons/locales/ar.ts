@@ -67,7 +67,7 @@ export const ar: Dict = {
   downloaded: "تم الحفظ",
   showFile: "إظهار الملف",
   downloadCancelled: "أُلغي التنزيل",
-  desktopOnly: "يعمل هذا في نافذة \u2066Rabids Tools\u2069، وليس في المتصفح.",
+  desktopOnly: "يعمل هذا في نافذة \u2066R.A.B.I.D.S Tools\u2069، وليس في المتصفح.",
   chooseAudio: "اختيار صوت أو فيديو",
   autoLang: "تلقائي",
   transcribe: "تفريغ",

@@ -13,17 +13,28 @@
     <Property Id="LEGACYNSISDIR">
       <RegistrySearch Id="LegacyNsisDir" Root="HKCU" Key="Software\Giacomo Baldessari\R.A.B.I.D.S" Type="raw" />
     </Property>
+    <Property Id="PREVNSISUNINSTALL">
+      <RegistrySearch Id="PrevNsisUninstall" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\Rabids Tools" Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="PREVNSISDIR">
+      <RegistrySearch Id="PrevNsisDir" Root="HKCU" Key="Software\Giacomo Baldessari\Rabids Tools" Type="raw" />
+    </Property>
     <Property Id="LEGACYRUN">
       <RegistrySearch Id="LegacyRun" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="R.A.B.I.D.S" Type="raw" />
+    </Property>
+    <Property Id="PREVRUN">
+      <RegistrySearch Id="PrevRun" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="Rabids Tools" Type="raw" />
     </Property>
 
     <!-- UninstallString is already quoted. /S keeps notes and boards. -->
     <CustomAction Id="RemoveLegacyNsis" Directory="TARGETDIR" ExeCommand='cmd.exe /c "[LEGACYNSISUNINSTALL] /S _?=[LEGACYNSISDIR] &amp; del /f /q &quot;[LEGACYNSISDIR]\uninstall.exe&quot; &amp; rmdir &quot;[LEGACYNSISDIR]&quot;"' Execute="immediate" Return="check" Impersonate="yes" />
-    <CustomAction Id="MoveLegacyStartup" Directory="TARGETDIR" ExeCommand='cmd.exe /c "reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v &quot;Rabids Tools&quot; /t REG_SZ /d &quot;\&quot;[INSTALLDIR]rabids.exe\&quot;&quot; /f &amp; reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v R.A.B.I.D.S /f"' Execute="immediate" Return="ignore" Impersonate="yes" />
+    <CustomAction Id="RemovePrevNsis" Directory="TARGETDIR" ExeCommand='cmd.exe /c "[PREVNSISUNINSTALL] /S _?=[PREVNSISDIR] &amp; del /f /q &quot;[PREVNSISDIR]\uninstall.exe&quot; &amp; rmdir &quot;[PREVNSISDIR]&quot;"' Execute="immediate" Return="check" Impersonate="yes" />
+    <CustomAction Id="MoveLegacyStartup" Directory="TARGETDIR" ExeCommand='cmd.exe /c "reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v &quot;R.A.B.I.D.S Tools&quot; /t REG_SZ /d &quot;\&quot;[INSTALLDIR]rabids.exe\&quot;&quot; /f &amp; reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v R.A.B.I.D.S /f &amp; reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v &quot;Rabids Tools&quot; /f"' Execute="immediate" Return="ignore" Impersonate="yes" />
 
     <InstallExecuteSequence>
       <Custom Action="RemoveLegacyNsis" Before="InstallInitialize">LEGACYNSISUNINSTALL AND NOT Installed</Custom>
-      <Custom Action="MoveLegacyStartup" After="InstallFinalize">LEGACYRUN AND NOT Installed</Custom>
+      <Custom Action="RemovePrevNsis" Before="InstallInitialize">PREVNSISUNINSTALL AND NOT Installed</Custom>
+      <Custom Action="MoveLegacyStartup" After="InstallFinalize">(LEGACYRUN OR PREVRUN) AND NOT Installed</Custom>
     </InstallExecuteSequence>
   </Fragment>
 </Wix>

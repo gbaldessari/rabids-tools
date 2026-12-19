@@ -35,8 +35,9 @@ pub fn remove_browser_host() {
 }
 
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const RUN_VALUE: &str = "Rabids Tools";
+const RUN_VALUE: &str = "R.A.B.I.D.S Tools";
 const LEGACY_RUN_VALUE: &str = "R.A.B.I.D.S";
+const PREVIOUS_RUN_VALUE: &str = "Rabids Tools";
 
 struct RunKey(HKEY);
 
@@ -206,7 +207,7 @@ pub fn drop_dev_startup() {
     };
     let _guard = RunKey(key);
     let command = startup_command(&exe);
-    for name in [RUN_VALUE, LEGACY_RUN_VALUE] {
+    for name in [RUN_VALUE, LEGACY_RUN_VALUE, PREVIOUS_RUN_VALUE] {
         let Some(listed) = read_sz(key, name) else {
             continue;
         };
@@ -232,7 +233,9 @@ pub fn adopt_legacy_startup() {
     let Ok(exe) = env::current_exe() else {
         return;
     };
-    let _ = adopt_startup(LEGACY_RUN_VALUE, RUN_VALUE, &startup_command(&exe));
+    let command = startup_command(&exe);
+    let _ = adopt_startup(LEGACY_RUN_VALUE, RUN_VALUE, &command);
+    let _ = adopt_startup(PREVIOUS_RUN_VALUE, RUN_VALUE, &command);
 }
 
 /// Development copy started without Vite. Close the empty console and tell the user.
@@ -249,7 +252,7 @@ pub fn leave_unserved_dev() -> bool {
                 "Esta copia es de desarrollo y necesita el servidor local. No se abre al iniciar Windows.",
                 "This is a development copy and needs the local server. It does not open when Windows starts.",
             )),
-            &HSTRING::from("Rabids Tools"),
+            &HSTRING::from("R.A.B.I.D.S Tools"),
             windows::Win32::UI::WindowsAndMessaging::MB_OK
                 | windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION,
         );
@@ -279,13 +282,14 @@ pub(crate) fn cursor_size() -> u32 {
 /// This user's logon. `HKCU\...\Run`, so it does not need an administrator.
 #[tauri::command]
 pub(crate) fn startup_enabled() -> bool {
-    run_listed(RUN_VALUE) || run_listed(LEGACY_RUN_VALUE)
+    run_listed(RUN_VALUE) || run_listed(LEGACY_RUN_VALUE) || run_listed(PREVIOUS_RUN_VALUE)
 }
 
 #[tauri::command]
 pub(crate) fn set_startup_enabled(enabled: bool) -> Result<(), String> {
     if !enabled {
         set_run_listed(LEGACY_RUN_VALUE, None)?;
+        set_run_listed(PREVIOUS_RUN_VALUE, None)?;
         return set_run_listed(RUN_VALUE, None);
     }
     if dev_build() {
@@ -296,7 +300,8 @@ pub(crate) fn set_startup_enabled(enabled: bool) -> Result<(), String> {
     }
     let exe = env::current_exe().map_err(|_| startup_failed())?;
     set_run_listed(RUN_VALUE, Some(&startup_command(&exe)))?;
-    set_run_listed(LEGACY_RUN_VALUE, None)
+    set_run_listed(LEGACY_RUN_VALUE, None)?;
+    set_run_listed(PREVIOUS_RUN_VALUE, None)
 }
 
 #[cfg(test)]
@@ -311,8 +316,8 @@ mod tests {
     #[test]
     fn startup_command_quotes_the_exe() {
         assert_eq!(
-            startup_command(Path::new(r"C:\Program Files\Rabids Tools\rabids.exe")),
-            r#""C:\Program Files\Rabids Tools\rabids.exe""#
+            startup_command(Path::new(r"C:\Program Files\R.A.B.I.D.S Tools\rabids.exe")),
+            r#""C:\Program Files\R.A.B.I.D.S Tools\rabids.exe""#
         );
         assert_eq!(
             startup_command(Path::new(r"\\?\C:\rabids.exe")),
@@ -326,7 +331,7 @@ mod tests {
 
     #[test]
     fn run_value_turns_on_and_off() {
-        let name = "Rabids Tools.test";
+        let name = "R.A.B.I.D.S Tools.test";
         let _clean = Clean(name);
         set_run_listed(name, None).unwrap();
         assert!(!run_listed(name));
@@ -339,7 +344,7 @@ mod tests {
     #[test]
     fn legacy_startup_moves_to_the_new_name() {
         let from = "R.A.B.I.D.S.test";
-        let to = "Rabids Tools.test";
+        let to = "R.A.B.I.D.S Tools.test";
         let _clean_from = Clean(from);
         let _clean_to = Clean(to);
         set_run_listed(from, None).unwrap();

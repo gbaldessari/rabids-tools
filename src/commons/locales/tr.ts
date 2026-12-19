@@ -67,7 +67,7 @@ export const tr: Dict = {
   downloaded: "Kaydedildi",
   showFile: "Dosyayı göster",
   downloadCancelled: "İndirme iptal edildi",
-  desktopOnly: "Bu, tarayıcıda değil Rabids Tools penceresinde çalışır.",
+  desktopOnly: "Bu, tarayıcıda değil R.A.B.I.D.S Tools penceresinde çalışır.",
   chooseAudio: "Ses veya video seç",
   autoLang: "Otomatik",
   transcribe: "Yazıya dök",
