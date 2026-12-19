@@ -67,7 +67,7 @@ export const ru: Dict = {
   downloaded: "Сохранено",
   showFile: "Показать файл",
   downloadCancelled: "Загрузка отменена",
-  desktopOnly: "Это работает в окне R.A.B.I.D.S, а не в браузере.",
+  desktopOnly: "Это работает в окне Rabids Tools, а не в браузере.",
   chooseAudio: "Выбрать аудио или видео",
   autoLang: "Автоматически",
   transcribe: "Расшифровать",

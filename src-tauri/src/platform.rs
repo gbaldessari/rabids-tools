@@ -35,7 +35,8 @@ pub fn remove_browser_host() {
 }
 
 const RUN_KEY: &str = r"Software\Microsoft\Windows\CurrentVersion\Run";
-const RUN_VALUE: &str = "R.A.B.I.D.S";
+const RUN_VALUE: &str = "Rabids Tools";
+const LEGACY_RUN_VALUE: &str = "R.A.B.I.D.S";
 
 struct RunKey(HKEY);
 
@@ -204,12 +205,34 @@ pub fn drop_dev_startup() {
         return;
     };
     let _guard = RunKey(key);
-    let Some(listed) = read_sz(key, RUN_VALUE) else {
+    let command = startup_command(&exe);
+    for name in [RUN_VALUE, LEGACY_RUN_VALUE] {
+        let Some(listed) = read_sz(key, name) else {
+            continue;
+        };
+        if listed.trim().eq_ignore_ascii_case(&command) {
+            let _ = delete_sz(key, name);
+        }
+    }
+}
+
+fn adopt_startup(from: &str, to: &str, command: &str) -> Result<(), String> {
+    if !run_listed(from) {
+        return Ok(());
+    }
+    set_run_listed(to, Some(command))?;
+    set_run_listed(from, None)
+}
+
+/// Moves a startup entry left by the install named R.A.B.I.D.S onto this exe.
+pub fn adopt_legacy_startup() {
+    if dev_build() {
+        return;
+    }
+    let Ok(exe) = env::current_exe() else {
         return;
     };
-    if listed.trim().eq_ignore_ascii_case(&startup_command(&exe)) {
-        let _ = delete_sz(key, RUN_VALUE);
-    }
+    let _ = adopt_startup(LEGACY_RUN_VALUE, RUN_VALUE, &startup_command(&exe));
 }
 
 /// Development copy started without Vite. Close the empty console and tell the user.
@@ -226,7 +249,7 @@ pub fn leave_unserved_dev() -> bool {
                 "Esta copia es de desarrollo y necesita el servidor local. No se abre al iniciar Windows.",
                 "This is a development copy and needs the local server. It does not open when Windows starts.",
             )),
-            &HSTRING::from("R.A.B.I.D.S"),
+            &HSTRING::from("Rabids Tools"),
             windows::Win32::UI::WindowsAndMessaging::MB_OK
                 | windows::Win32::UI::WindowsAndMessaging::MB_ICONINFORMATION,
         );
@@ -256,12 +279,13 @@ pub(crate) fn cursor_size() -> u32 {
 /// This user's logon. `HKCU\...\Run`, so it does not need an administrator.
 #[tauri::command]
 pub(crate) fn startup_enabled() -> bool {
-    run_listed(RUN_VALUE)
+    run_listed(RUN_VALUE) || run_listed(LEGACY_RUN_VALUE)
 }
 
 #[tauri::command]
 pub(crate) fn set_startup_enabled(enabled: bool) -> Result<(), String> {
     if !enabled {
+        set_run_listed(LEGACY_RUN_VALUE, None)?;
         return set_run_listed(RUN_VALUE, None);
     }
     if dev_build() {
@@ -271,7 +295,8 @@ pub(crate) fn set_startup_enabled(enabled: bool) -> Result<(), String> {
         ));
     }
     let exe = env::current_exe().map_err(|_| startup_failed())?;
-    set_run_listed(RUN_VALUE, Some(&startup_command(&exe)))
+    set_run_listed(RUN_VALUE, Some(&startup_command(&exe)))?;
+    set_run_listed(LEGACY_RUN_VALUE, None)
 }
 
 #[cfg(test)]
@@ -286,8 +311,8 @@ mod tests {
     #[test]
     fn startup_command_quotes_the_exe() {
         assert_eq!(
-            startup_command(Path::new(r"C:\Program Files\R.A.B.I.D.S\rabids.exe")),
-            r#""C:\Program Files\R.A.B.I.D.S\rabids.exe""#
+            startup_command(Path::new(r"C:\Program Files\Rabids Tools\rabids.exe")),
+            r#""C:\Program Files\Rabids Tools\rabids.exe""#
         );
         assert_eq!(
             startup_command(Path::new(r"\\?\C:\rabids.exe")),
@@ -301,7 +326,7 @@ mod tests {
 
     #[test]
     fn run_value_turns_on_and_off() {
-        let name = "R.A.B.I.D.S.test";
+        let name = "Rabids Tools.test";
         let _clean = Clean(name);
         set_run_listed(name, None).unwrap();
         assert!(!run_listed(name));
@@ -309,6 +334,26 @@ mod tests {
         assert!(run_listed(name));
         set_run_listed(name, None).unwrap();
         assert!(!run_listed(name));
+    }
+
+    #[test]
+    fn legacy_startup_moves_to_the_new_name() {
+        let from = "R.A.B.I.D.S.test";
+        let to = "Rabids Tools.test";
+        let _clean_from = Clean(from);
+        let _clean_to = Clean(to);
+        set_run_listed(from, None).unwrap();
+        set_run_listed(to, None).unwrap();
+        set_run_listed(from, Some(r#""C:\old\rabids.exe""#)).unwrap();
+        adopt_startup(from, to, r#""C:\new\rabids.exe""#).unwrap();
+        assert!(!run_listed(from));
+        assert!(run_listed(to));
+        let key = open_run(KEY_QUERY_VALUE).unwrap();
+        let _guard = RunKey(key);
+        assert_eq!(
+            read_sz(key, to).as_deref(),
+            Some(r#""C:\new\rabids.exe""#)
+        );
     }
 
     struct Clean(&'static str);

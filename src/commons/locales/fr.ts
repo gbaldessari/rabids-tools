@@ -67,7 +67,7 @@ export const fr: Dict = {
   downloaded: "Enregistré",
   showFile: "Afficher le fichier",
   downloadCancelled: "Téléchargement annulé",
-  desktopOnly: "Cela fonctionne dans la fenêtre de R.A.B.I.D.S, pas dans le navigateur.",
+  desktopOnly: "Cela fonctionne dans la fenêtre de Rabids Tools, pas dans le navigateur.",
   chooseAudio: "Choisir un audio ou une vidéo",
   autoLang: "Automatique",
   transcribe: "Transcrire",

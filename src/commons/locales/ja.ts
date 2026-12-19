@@ -67,7 +67,7 @@ export const ja: Dict = {
   downloaded: "保存しました",
   showFile: "ファイルを表示",
   downloadCancelled: "ダウンロードをキャンセルしました",
-  desktopOnly: "これは R.A.B.I.D.S のウィンドウで動作します。ブラウザーでは動作しません。",
+  desktopOnly: "これは Rabids Tools のウィンドウで動作します。ブラウザーでは動作しません。",
   chooseAudio: "音声または動画を選択",
   autoLang: "自動",
   transcribe: "文字起こし",

@@ -12,7 +12,7 @@ const CHARSETS: [&str; 4] = [
     "!@#$%^&*()-_=+[]{};:,.<>?/",
 ];
 
-/// Last secret R.A.B.I.D.S put on the clipboard, cleared on exit.
+/// Last secret Rabids Tools put on the clipboard, cleared on exit.
 static COPIED: Mutex<Option<String>> = Mutex::new(None);
 
 fn os_rng() -> UnwrapErr<SysRng> {

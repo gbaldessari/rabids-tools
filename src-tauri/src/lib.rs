@@ -313,6 +313,7 @@ fn start_app(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>> {
 #[cfg_attr(mobile, tauri::mobile_entry_point)]
 pub fn run() {
     platform::drop_dev_startup();
+    platform::adopt_legacy_startup();
     if platform::leave_unserved_dev() {
         return;
     }

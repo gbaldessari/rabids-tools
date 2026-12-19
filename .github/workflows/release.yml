@@ -31,8 +31,8 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         with:
           tagName: ${{ github.ref_name }}
-          releaseName: R.A.B.I.D.S ${{ github.ref_name }}
-          releaseBody: Windows installers for R.A.B.I.D.S.
+          releaseName: Rabids Tools ${{ github.ref_name }}
+          releaseBody: Windows installers for Rabids Tools.
           releaseDraft: false
           prerelease: false
           generateReleaseNotes: true

@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Fragment>
+    <DirectoryRef Id="INSTALLDIR">
+      <Component Id="LegacyRabidsCleanup" Guid="7c2e9a14-6b50-4d8f-9e31-2a6c0f4b8d17">
+        <CreateFolder />
+      </Component>
+    </DirectoryRef>
+
+    <Property Id="LEGACYNSISUNINSTALL">
+      <RegistrySearch Id="LegacyNsisUninstall" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Uninstall\R.A.B.I.D.S" Name="UninstallString" Type="raw" />
+    </Property>
+    <Property Id="LEGACYNSISDIR">
+      <RegistrySearch Id="LegacyNsisDir" Root="HKCU" Key="Software\Giacomo Baldessari\R.A.B.I.D.S" Type="raw" />
+    </Property>
+    <Property Id="LEGACYRUN">
+      <RegistrySearch Id="LegacyRun" Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="R.A.B.I.D.S" Type="raw" />
+    </Property>
+
+    <!-- UninstallString is already quoted. /S keeps notes and boards. -->
+    <CustomAction Id="RemoveLegacyNsis" Directory="TARGETDIR" ExeCommand='cmd.exe /c "[LEGACYNSISUNINSTALL] /S _?=[LEGACYNSISDIR] &amp; del /f /q &quot;[LEGACYNSISDIR]\uninstall.exe&quot; &amp; rmdir &quot;[LEGACYNSISDIR]&quot;"' Execute="immediate" Return="check" Impersonate="yes" />
+    <CustomAction Id="MoveLegacyStartup" Directory="TARGETDIR" ExeCommand='cmd.exe /c "reg add HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v &quot;Rabids Tools&quot; /t REG_SZ /d &quot;\&quot;[INSTALLDIR]rabids.exe\&quot;&quot; /f &amp; reg delete HKCU\Software\Microsoft\Windows\CurrentVersion\Run /v R.A.B.I.D.S /f"' Execute="immediate" Return="ignore" Impersonate="yes" />
+
+    <InstallExecuteSequence>
+      <Custom Action="RemoveLegacyNsis" Before="InstallInitialize">LEGACYNSISUNINSTALL AND NOT Installed</Custom>
+      <Custom Action="MoveLegacyStartup" After="InstallFinalize">LEGACYRUN AND NOT Installed</Custom>
+    </InstallExecuteSequence>
+  </Fragment>
+</Wix>

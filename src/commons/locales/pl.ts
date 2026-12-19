@@ -67,7 +67,7 @@ export const pl: Dict = {
   downloaded: "Zapisano",
   showFile: "Pokaż plik",
   downloadCancelled: "Pobieranie anulowane",
-  desktopOnly: "To działa w oknie R.A.B.I.D.S, nie w przeglądarce.",
+  desktopOnly: "To działa w oknie Rabids Tools, nie w przeglądarce.",
   chooseAudio: "Wybierz audio lub wideo",
   autoLang: "Automatycznie",
   transcribe: "Transkrybuj",

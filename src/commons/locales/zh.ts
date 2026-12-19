@@ -67,7 +67,7 @@ export const zh: Dict = {
   downloaded: "已保存",
   showFile: "显示文件",
   downloadCancelled: "下载已取消",
-  desktopOnly: "此功能只能在 R.A.B.I.D.S 窗口中使用，不能在浏览器中使用。",
+  desktopOnly: "此功能只能在 Rabids Tools 窗口中使用，不能在浏览器中使用。",
   chooseAudio: "选择音频或视频",
   autoLang: "自动",
   transcribe: "转写",

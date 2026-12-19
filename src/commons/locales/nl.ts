@@ -67,7 +67,7 @@ export const nl: Dict = {
   downloaded: "Opgeslagen",
   showFile: "Bestand tonen",
   downloadCancelled: "Download geannuleerd",
-  desktopOnly: "Dit werkt in het venster van R.A.B.I.D.S, niet in de browser.",
+  desktopOnly: "Dit werkt in het venster van Rabids Tools, niet in de browser.",
   chooseAudio: "Audio of video kiezen",
   autoLang: "Automatisch",
   transcribe: "Transcriberen",
